@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymMonk — Train Without Limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: #000;
+      color: #fff;
+      font-family: 'Readex Pro', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .hero-title {
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+
+    /* Navbar */
+    nav {
+      position: absolute;
+      z-index: 20;
+      top: 0; left: 0; right: 0;
+      padding: 1.5rem 1.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-logo-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(23,23,23,0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 9999px;
+      padding: 0.75rem 1.5rem 0.75rem 1rem;
+    }
+
+    .nav-logo-pill span {
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links-pill {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(23,23,23,0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 9999px;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .nav-links-pill a {
+      color: rgba(212,212,212,1);
+      font-size: 0.875rem;
+      font-weight: 400;
+      text-decoration: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 9999px;
+      transition: color 0.2s;
+    }
+
+    .nav-links-pill a:hover { color: #fff; }
+
+    .nav-cta {
+      background: #fff;
+      color: #000;
+      font-size: 0.875rem;
+      font-weight: 400;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-cta:hover { background: #e5e5e5; }
+
+    /* Section */
+    section.hero {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* Video */
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+    }
+
+    /* Overlay tint */
+    .hero-tint {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+
+    /* Content */
+    .hero-content {
+      position: relative;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* Headlines */
+    .word-train {
+      position: absolute;
+      left: 1rem;
+      top: 18%;
+      font-size: 14vw;
+      font-weight: 500;
+      color: #fff;
+      text-transform: lowercase;
+    }
+
+    .word-your {
+      position: absolute;
+      right: 1rem;
+      top: 38%;
+      font-size: 14vw;
+      font-weight: 500;
+      color: #fff;
+      text-transform: lowercase;
+    }
+
+    .word-limits {
+      position: absolute;
+      left: 12%;
+      top: 58%;
+      font-size: 14vw;
+      font-weight: 500;
+      color: #fff;
+      text-transform: lowercase;
+    }
+
+    /* Description */
+    .hero-desc {
+      position: absolute;
+      left: 1.5rem;
+      top: 42%;
+      max-width: 240px;
+      font-size: 15px;
+      line-height: 1.4;
+      color: rgba(255,255,255,0.90);
+      font-weight: 300;
+      z-index: 2;
+    }
+
+    /* Hero CTA */
+    .hero-cta {
+      position: absolute;
+      left: 1.5rem;
+      top: 53%;
+      z-index: 5;
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.8rem 1.6rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: background 0.2s, transform 0.15s;
+      animation: cta-entrance 0.8s cubic-bezier(0.22,1,0.36,1) both;
+      animation-delay: 0.4s;
+    }
+    @keyframes cta-entrance {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-cta::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      animation: cta-ring 2.4s ease-out infinite;
+    }
+    @keyframes cta-ring {
+      0%   { transform: scale(1);   opacity: 0.6; }
+      70%  { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+    .hero-cta:hover { background: #e5e5e5; transform: translateY(-2px); }
+    .hero-cta:hover::after { animation: none; }
+    @media (min-width: 768px) { .hero-cta { left: 2.5rem; top: 53%; } }
+
+    /* Bottom gradient */
+    .hero-gradient {
+      pointer-events: none;
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 12rem;
+      background: linear-gradient(to bottom, transparent, #000);
+    }
+
+    /* Stat blocks */
+    .stat {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .stat-divider {
+      display: none;
+      height: 1px;
+      width: 6rem;
+      background: rgba(255,255,255,0.40);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.70);
+      font-weight: 300;
+      margin-top: 0.25rem;
+    }
+
+    .stat-tr {
+      top: 14%;
+      right: 1.5rem;
+      align-items: flex-end;
+    }
+
+    .stat-tr .stat-row { justify-content: flex-end; }
+    .stat-tr .stat-divider { transform: rotate(20deg); }
+    .stat-tr .stat-label { text-align: right; }
+
+    .stat-bl {
+      bottom: 5rem;
+      left: 1.5rem;
+    }
+
+    .stat-bl .stat-divider { transform: rotate(-20deg); }
+
+    .stat-br {
+      bottom: 4rem;
+      right: 1.5rem;
+      align-items: flex-end;
+    }
+
+    .stat-br .stat-row { justify-content: flex-end; }
+    .stat-br .stat-divider { transform: rotate(-20deg); }
+    .stat-br .stat-label { text-align: right; }
+
+    /* Responsive */
+    @media (min-width: 768px) {
+      nav { padding: 1.5rem 2.5rem 0; }
+
+      .nav-links-pill { display: flex; }
+
+      .word-train { left: 2.5rem; font-size: 13vw; }
+      .word-your { right: 2.5rem; font-size: 13vw; }
+      .word-limits { left: 22%; font-size: 13vw; }
+
+      .hero-desc { left: 2.5rem; }
+
+      .stat-divider { display: block; }
+
+      .stat-tr { right: 6rem; }
+      .stat-tr .stat-number { font-size: 3.5rem; }
+      .stat-tr .stat-label { font-size: 0.875rem; }
+
+      .stat-bl { left: 5rem; bottom: 6rem; }
+      .stat-bl .stat-number { font-size: 3.5rem; }
+      .stat-bl .stat-label { font-size: 0.875rem; }
+
+      .stat-br { right: 5rem; bottom: 5rem; }
+      .stat-br .stat-number { font-size: 3.5rem; }
+      .stat-br .stat-label { font-size: 0.875rem; }
+    }
+
+    /* ── About Section ── */
+    .about {
+      background: #000;
+      padding: 7rem 1.5rem 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.40);
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+
+    .about-headline {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: #fff;
+    }
+
+    .about-headline em {
+      font-style: normal;
+      color: rgba(255,255,255,0.30);
+    }
+
+    .about-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      justify-content: flex-end;
+    }
+
+    .about-body {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.60);
+      font-weight: 300;
+      max-width: 480px;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .pillar {
+      background: #000;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .pillar-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.30);
+      font-weight: 400;
+    }
+
+    .pillar-value {
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .about-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 2rem 0 0;
+    }
+
+    @media (min-width: 768px) {
+      .about { padding: 9rem 2.5rem 7rem; }
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 6rem; align-items: end; }
+    }
+
+    .features-signup-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.85rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: background 0.2s, transform 0.15s;
+      position: relative;
+    }
+    .features-signup-btn::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.20);
+      animation: cta-ring 2.4s ease-out infinite;
+    }
+    .features-signup-btn:hover { background: #e5e5e5; transform: translateY(-2px); }
+    .features-signup-btn:hover::after { animation: none; }
+    .features-signup-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d4f77c;
+      box-shadow: 0 0 5px #d4f77c99;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    /* ── Features Section ── */
+    .features {
+      background: #000;
+      padding: 2rem 1.5rem 6rem;
+    }
+
+    .features-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .features-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.40);
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1.5rem;
+      overflow: hidden;
+    }
+
+    .bento-card {
+      background: #0a0a0a;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card:hover { background: #0f0f0f; }
+
+    .bento-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.30);
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+    }
+
+    .bento-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }
+
+    .bento-dot.active { background: #d4f77c; box-shadow: 0 0 6px #d4f77c88; }
+    .bento-dot.rest   { background: #7cc4f7; box-shadow: 0 0 6px #7cc4f788; }
+    .bento-dot.open   { background: #f7c47c; box-shadow: 0 0 6px #f7c47c88; }
+    .bento-dot.mute   { background: #f77c9e; box-shadow: 0 0 6px #f77c9e88; }
+
+    .bento-title {
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #fff;
+    }
+
+    .bento-body {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.45);
+      font-weight: 300;
+      max-width: 480px;
+    }
+
+    /* Visual accent per card */
+    .bento-visual {
+      margin-top: auto;
+      padding-top: 1.5rem;
+    }
+
+    /* Auto-activate card: location pulse */
+    .location-ring {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 80px;
+      width: 80px;
+    }
+
+    .location-ring::before,
+    .location-ring::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(212,247,124,0.25);
+      animation: pulse-ring 2.5s ease-out infinite;
+    }
+
+    .location-ring::before { width: 100%; height: 100%; }
+    .location-ring::after  { width: 70%; height: 70%; animation-delay: 0.6s; }
+
+    .location-core {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #d4f77c;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes pulse-ring {
+      0%   { transform: scale(0.8); opacity: 0.6; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    /* Rest timer visual */
+    .rest-timer-display {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+    }
+
+    .rest-timer-num {
+      font-size: 3.5rem;
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: #7cc4f7;
+    }
+
+    .rest-timer-unit {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.30);
+      font-weight: 300;
+    }
+
+    .rest-bar-track {
+      margin-top: 0.75rem;
+      height: 2px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .rest-bar-fill {
+      height: 100%;
+      width: 62%;
+      background: #7cc4f7;
+      border-radius: 9999px;
+      transition: width 1s linear;
+    }
+
+    /* Gym mode toggle button visual */
+    .mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(247,124,158,0.10);
+      border: 1px solid rgba(247,124,158,0.25);
+      border-radius: 9999px;
+      padding: 0.6rem 1.1rem;
+      width: fit-content;
+    }
+
+    .mode-toggle-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #f77c9e;
+      letter-spacing: -0.01em;
+    }
+
+    .mode-toggle-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(247,124,158,0.20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* App chips */
+    .app-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 9999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .chip-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #f7c47c;
+    }
+
+    /* Force track visual */
+    .track-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.04);
+      border-radius: 0.5rem;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .track-row-name { color: rgba(255,255,255,0.60); }
+    .track-row-sets { color: rgba(255,255,255,0.25); font-size: 0.7rem; }
+    .track-row-check {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(212,247,124,0.15);
+      border: 1px solid rgba(212,247,124,0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .features { padding: 2rem 2.5rem 7rem; }
+      .bento { grid-template-columns: 1fr 1fr; }
+      .bento-card { padding: 2.5rem; }
+      .bento-card.wide { grid-column: span 2; }
+    }
+
+    /* ── Waitlist Section ── */
+    .waitlist {
+      background: #000;
+      padding: 4rem 1.5rem 8rem;
+    }
+
+    .waitlist-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 1.5rem;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .waitlist-glow {
+      position: absolute;
+      top: -60%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .waitlist-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.50);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 9999px;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .waitlist-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.40);
+      margin-bottom: 2rem;
+      margin-top: -0.5rem;
+    }
+
+    .proof-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d4f77c;
+      box-shadow: 0 0 5px #d4f77c88;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .waitlist-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.30);
+      margin-bottom: 1.25rem;
+    }
+
+    .waitlist-headline {
+      font-size: clamp(2rem, 4.5vw, 3.75rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .waitlist-sub {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.50);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .waitlist-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .waitlist-input {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 9999px;
+      padding: 0.875rem 1.5rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .waitlist-input::placeholder { color: rgba(255,255,255,0.30); }
+    .waitlist-input:focus { border-color: rgba(255,255,255,0.35); }
+
+    .waitlist-btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.875rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: -0.01em;
+    }
+
+    .waitlist-btn:hover { background: #e5e5e5; transform: translateY(-1px); }
+    .waitlist-btn:active { transform: translateY(0); }
+
+    .waitlist-note {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .waitlist-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .waitlist-success-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .waitlist-success p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.70);
+    }
+
+    @media (min-width: 768px) {
+      .waitlist { padding: 4rem 2.5rem 10rem; }
+      .waitlist-inner { padding: 6rem 4rem; }
+      .waitlist-form { flex-direction: row; max-width: 520px; }
+      .waitlist-btn { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+
+    <!-- Background video -->
+    <video
+      class="hero-video"
+      autoplay
+      loop
+      muted
+      playsinline
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38Nlsi3y6jTfh7bpREXHZIj7uO6/hf_20260428_041307_46dc054a-d6a2-4ab8-ba9e-2f673a7d5091.mp4"
+    ></video>
+
+    <div class="hero-tint"></div>
+
+    <!-- Navbar -->
+    <nav>
+      <!-- Logo pill -->
+      <div class="nav-logo-pill">
+        <svg viewBox="0 0 256 256" style="height:1.25rem;width:1.25rem;flex-shrink:0;" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Dumbbell icon -->
+          <rect x="20" y="108" width="216" height="40" rx="8" fill="#fff"/>
+          <rect x="8" y="80" width="44" height="96" rx="12" fill="#fff"/>
+          <rect x="204" y="80" width="44" height="96" rx="12" fill="#fff"/>
+          <rect x="0" y="96" width="28" height="64" rx="8" fill="#fff"/>
+          <rect x="228" y="96" width="28" height="64" rx="8" fill="#fff"/>
+        </svg>
+        <span>gymmonk</span>
+      </div>
+
+      <!-- Nav links removed -->
+
+      <!-- CTA -->
+      <button class="nav-cta" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">join waitlist</button>
+    </nav>
+
+    <!-- Foreground content -->
+    <div class="hero-content">
+
+      <!-- Big staggered headlines -->
+      <h1 class="hero-title word-train">monk</h1>
+      <h1 class="hero-title word-your">mode</h1>
+      <h1 class="hero-title word-limits">on.</h1>
+
+      <!-- Description -->
+      <p class="hero-desc">
+locks in the moment you walk through the door. track every set, rest on time, zero excuses.
+      </p>
+
+      <!-- Stat: top-right -->
+      <div class="stat stat-tr">
+        <div class="stat-row">
+          <div class="stat-divider"></div>
+          <span class="stat-number">47m</span>
+        </div>
+        <span class="stat-label">wasted per session on phones</span>
+      </div>
+
+      <!-- Stat: bottom-left -->
+      <div class="stat stat-bl">
+        <div class="stat-row">
+          <span class="stat-number">3.2h</span>
+          <div class="stat-divider"></div>
+        </div>
+        <span class="stat-label">weekly gym time lost to distraction</span>
+      </div>
+
+      <!-- Stat: bottom-right -->
+      <div class="stat stat-br">
+        <div class="stat-row">
+          <div class="stat-divider"></div>
+          <span class="stat-number">68%</span>
+        </div>
+        <span class="stat-label">never finish their planned workout</span>
+      </div>
+
+      <!-- Hero CTA -->
+      <button class="hero-cta" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">join the waitlist &darr;</button>
+
+      <!-- Bottom gradient -->
+      <div class="hero-gradient"></div>
+    </div>
+
+  </section>
+
+  <!-- ── About Section ── -->
+  <section class="about">
+    <p class="about-eyebrow">about gymmonk</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="about-headline">built for people<br />who get in<br /><em>and get out</em></h2>
+        <div class="about-divider"></div>
+      </div>
+      <div class="about-right">
+        <p class="about-body">
+          gymmonk is a training companion for athletes who are serious about progress. no fluff, no one-size-fits-all plans — just smart programming, honest tracking, and a community that holds you accountable every single day.
+        </p>
+        <!-- pillars removed -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features Section ── -->
+  <section class="features">
+    <div class="features-inner">
+      <p class="features-eyebrow">how it works</p>
+
+      <!-- Signup CTA -->
+      <div style="text-align:center;margin-bottom:2.5rem;">
+        <button class="features-signup-btn" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">
+          <span class="features-signup-dot"></span>get early access
+        </button>
+      </div>
+
+      <div class="bento">
+
+        <!-- Card 1: Auto-activate -->
+        <div class="bento-card">
+          <div class="bento-tag"><span class="bento-dot active"></span>auto-activates</div>
+          <h3 class="bento-title">knows when you're<br />at the gym</h3>
+          <p class="bento-body">gymmonk detects when you arrive at your gym and switches on automatically — no tapping, no setup. just walk in and get to work.</p>
+          <div class="bento-visual">
+            <div class="location-ring">
+              <div class="location-core"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Force tracking -->
+        <div class="bento-card">
+          <div class="bento-tag"><span class="bento-dot active"></span>workout tracking</div>
+          <h3 class="bento-title">forces you to log<br />every set</h3>
+          <p class="bento-body">no logging, no leaving. gymmonk keeps you accountable by requiring you to track each set before moving on — so nothing slips through.</p>
+          <div class="bento-visual">
+            <div class="track-rows">
+              <div class="track-row">
+                <span class="track-row-name">bench press</span>
+                <span class="track-row-sets">4 × 8</span>
+                <div class="track-row-check">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4L3.2 5.8L6.5 2.2" stroke="#d4f77c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div class="track-row">
+                <span class="track-row-name">incline dumbbell</span>
+                <span class="track-row-sets">3 × 10</span>
+                <div class="track-row-check">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4L3.2 5.8L6.5 2.2" stroke="#d4f77c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <div class="track-row" style="opacity:0.4;">
+                <span class="track-row-name">cable fly</span>
+                <span class="track-row-sets">3 × 12</span>
+                <div class="track-row-check" style="border-color:rgba(255,255,255,0.10);background:transparent;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Rest timer (wide) -->
+        <div class="bento-card wide">
+          <div class="bento-tag"><span class="bento-dot rest"></span>rest timer</div>
+          <h3 class="bento-title">never over-rest again</h3>
+          <p class="bento-body">a smart rest timer starts the moment you finish a set, keeps your sessions tight, and nudges you back before your muscles go cold.</p>
+          <div class="bento-visual">
+            <div class="rest-timer-display">
+              <span class="rest-timer-num" id="rest-timer">1:24</span>
+              <span class="rest-timer-unit">remaining</span>
+            </div>
+            <div class="rest-bar-track">
+              <div class="rest-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Cardio / talk mode -->
+        <div class="bento-card">
+          <div class="bento-tag"><span class="bento-dot mute"></span>focus off</div>
+          <h3 class="bento-title">one tap to step<br />out of focus</h3>
+          <p class="bento-body">doing cardio or need to take a call? hit the dedicated deactivate button — gymmonk steps back instantly and gets out of your way.</p>
+          <div class="bento-visual">
+            <div class="mode-toggle">
+              <div class="mode-toggle-icon">
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><rect x="2" y="1" width="1.5" height="6" rx="0.75" fill="#f77c9e"/><rect x="4.5" y="1" width="1.5" height="6" rx="0.75" fill="#f77c9e"/></svg>
+              </div>
+              <span class="mode-toggle-label">pause gym mode</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Work apps open -->
+        <div class="bento-card">
+          <div class="bento-tag"><span class="bento-dot open"></span>smart allowlist</div>
+          <h3 class="bento-title">your work apps<br />stay open</h3>
+          <p class="bento-body">gymmonk only blocks distractions — not your life. productivity and work apps are always accessible, so you stay in control without sacrificing focus.</p>
+          <div class="bento-visual">
+            <div class="app-chips">
+              <div class="chip"><span class="chip-dot"></span>notion</div>
+              <div class="chip"><span class="chip-dot"></span>slack</div>
+              <div class="chip"><span class="chip-dot"></span>calendar</div>
+              <div class="chip"><span class="chip-dot"></span>email</div>
+              <div class="chip"><span class="chip-dot"></span>maps</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Waitlist Section ── -->
+  <section class="waitlist" id="waitlist">
+    <div class="waitlist-inner">
+      <div class="waitlist-glow"></div>
+      <div class="waitlist-badge">&#128274; founding member spots &mdash; limited</div>
+      <h2 class="waitlist-headline">stop wasting<br />gym time</h2>
+      <p class="waitlist-sub">gymmonk is coming soon. get early access and lock in founding member pricing &mdash; before we open the doors.</p>
+
+      <div class="waitlist-form" id="wl-form">
+        <input
+          class="waitlist-input"
+          type="email"
+          id="wl-email"
+          placeholder="your@email.com"
+          autocomplete="email"
+        />
+        <button class="waitlist-btn" onclick="handleWaitlist()">join waitlist</button>
+      </div>
+
+      <div class="waitlist-success" id="wl-success">
+        <div class="waitlist-success-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8L6.5 11.5L13 4.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>you're on the list. we'll be in touch.</p>
+      </div>
+
+      <p class="waitlist-note">no spam &middot; unsubscribe anytime &middot; founding members get 40% off</p>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // Rest timer
+      const el = document.getElementById('rest-timer');
+      const bar = document.querySelector('.rest-bar-fill');
+      if (el && bar) {
+        const totalSecs = 90;
+        let secs = 84;
+        function updateTimer() {
+          const m = Math.floor(secs / 60);
+          const s = secs % 60;
+          el.textContent = m + ':' + String(s).padStart(2, '0');
+          bar.style.width = (secs / totalSecs * 100) + '%';
+          secs = secs <= 0 ? totalSecs : secs - 1;
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+      }
+
+      // Waitlist form
+      const emailInput = document.getElementById('wl-email');
+      if (emailInput) {
+        emailInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') handleWaitlist();
+        });
+      }
+    });
+
+    function handleWaitlist() {
+      const email = document.getElementById('wl-email').value.trim();
+      if (!email || !email.includes('@')) {
+        document.getElementById('wl-email').focus();
+        document.getElementById('wl-email').style.borderColor = 'rgba(255,255,255,0.50)';
+        return;
+      }
+      document.getElementById('wl-form').style.display = 'none';
+      document.getElementById('wl-success').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
